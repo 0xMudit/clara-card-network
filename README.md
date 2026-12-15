@@ -223,7 +223,8 @@ go run ./cmd/adminapi
 | `GET /health` | Liveness probe. |
 | `GET /api/v1/dashboard` | Summary counts (transactions, clearing, merchants, disputes, cards, tokens). |
 | `GET /api/v1/dashboard/series` | Time series for the dashboard charts (`?days=30`). |
-| `GET /api/v1/transactions` | Switch transaction audit log (filter by status, currency). |
+| `GET /api/v1/transactions` | Switch transaction audit log, newest first. |
+| `GET /api/v1/transactions/export?format=csv` | Download a CSV page with masked PANs and UTC timestamps. Both transaction routes accept `limit` (default 50) and `offset` (default 0). |
 | `GET /api/v1/clearing/cycles` | Clearing cycle list. |
 | `GET /api/v1/clearing/records` | Clearing records (filter by cycle). |
 | `GET /api/v1/clearing/positions` | Per-member net positions. |

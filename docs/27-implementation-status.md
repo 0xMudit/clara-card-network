@@ -40,7 +40,7 @@ clara-network/
 │   ├── hsm/              # in-process HSM simulation (see 27.9)
 │   ├── resilience/       # stand-in, circuit breakers, metrics, 91-burst detection
 │   ├── instant/          # ISO 20022 pacs.008/002, prefunded RTP engine
-│   ├── adminapi/         # Admin REST API: server, handlers, store, tests
+│   ├── adminapi/         # Admin REST API, including paginated transaction CSV export
 │   └── env/              # CLARA_* config helpers
 ├── deploy/docker-compose.yml   # full 14-service stack
 ├── Dockerfile                   # multi-stage build for every cmd

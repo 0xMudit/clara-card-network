@@ -40,6 +40,7 @@ func newTestServer(t *testing.T, pool *pgxpool.Pool) *httptest.Server {
 	mux.HandleFunc("GET /api/v1/dashboard", s.getDashboard)
 	mux.HandleFunc("GET /api/v1/dashboard/series", s.getDashboardSeries)
 	mux.HandleFunc("GET /api/v1/transactions", s.getTransactions)
+	mux.HandleFunc("GET /api/v1/transactions/export", transactionExport(s.store))
 	mux.HandleFunc("GET /api/v1/clearing/cycles", s.getClearingCycles)
 	mux.HandleFunc("GET /api/v1/clearing/records", s.getClearingRecords)
 	mux.HandleFunc("GET /api/v1/clearing/positions", s.getNetPositions)
