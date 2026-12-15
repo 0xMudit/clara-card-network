@@ -4,7 +4,7 @@
 
 **Trace a card payment from ISO 8583 authorization to settlement in a Go simulator with a double-entry ledger.**
 
-[Run locally](#quick-start) · [Settlement logic](internal/clearing/settlement.go) · [Ledger tests](internal/ledger/ledger_test.go)
+[**Interactive walkthrough**](https://mudityaraghav.vercel.app/lab/index.html?project=clara) · [Run locally](#quick-start) · [Settlement logic](internal/clearing/settlement.go) · [Ledger tests](internal/ledger/ledger_test.go)
 
 [Follow the authorization flow](docs/images/auth-flow-sequence.png) · [Explore settlement](docs/images/clearing-settlement.png)
 
