@@ -1,10 +1,12 @@
 <div align="center">
 
-<h1>Clara Network</h1>
+<h1>Clara Network · Card payment simulator</h1>
 
-**An open-source, Mastercard/Visa-style card payment network you can run on your own machine — the scheme operator, the issuer, and the acquirer, end to end.**
+**Trace a card payment from ISO 8583 authorization to settlement in a Go simulator with a double-entry ledger.**
 
-It is a working simulation of a four-party network: an ISO 8583 switch that routes authorizations by BIN, clearing and net settlement with prefunded member accounts, a double-entry ledger, card issuing with EMV-style cryptograms and network tokens, merchant acquiring, a disputes engine, an HSM simulation with dual-control key ceremonies, issuer stand-in processing with circuit breakers, and instant payments (pacs.008 RTP) — surfaced through a read-only Admin API and a live web console.
+[Run locally](#quick-start) · [Settlement logic](internal/clearing/settlement.go) · [Ledger tests](internal/ledger/ledger_test.go)
+
+[Follow the authorization flow](docs/images/auth-flow-sequence.png) · [Explore settlement](docs/images/clearing-settlement.png)
 
 <p>
 <a href="https://github.com/0xMudit/clara-card-network/actions/workflows/ci.yml"><img src="https://github.com/0xMudit/clara-card-network/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
@@ -15,7 +17,7 @@ It is a working simulation of a four-party network: an ISO 8583 switch that rout
 <img src="https://img.shields.io/badge/platform-Docker-2496ED.svg?logo=docker&logoColor=white" alt="Docker" />
 </p>
 
-<a href="https://clara-network.vercel.app"><img src="docs/screenshots/01-operations-dashboard.png" alt="Clara Network operations dashboard: network-wide transaction, clearing, merchant, dispute, card, and token counts" width="880" /></a>
+<a href="docs/screenshots/01-operations-dashboard.png"><img src="docs/screenshots/01-operations-dashboard.png" alt="Clara Network operations dashboard: network-wide transaction, clearing, merchant, dispute, card, and token counts" width="880" /></a>
 
 </div>
 
@@ -239,7 +241,7 @@ go run ./cmd/adminapi
 | `GET /api/v1/disputes/overdue` | Disputes past SLA deadline. |
 | `GET /api/v1/disputes/{id}/ratio` | Chargeback ratio by merchant. |
 
-The Next.js console under [`web/`](web/README.md) sits on top of it through a BFF (`/api/data/*`) that authenticates via Supabase, enforces a role allow-list, and proxies to the Go `adminapi`. Try the live demo and pick a persona at <https://clara-network.vercel.app/login>.
+The Next.js console under [`web/`](web/README.md) sits on top of it through a BFF (`/api/data/*`) that authenticates via Supabase, enforces a role allow-list, and proxies to the Go `adminapi`. [Preview the console](#screenshots) or [run it locally](#quick-start).
 
 ## Scripts
 
